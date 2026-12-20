@@ -1,3 +1,5 @@
+> Arsip versi pertama untuk /legacy. Gunakan [PRD terkini](../PRD.md) dan [catatan versi kedua](release-v2.md) untuk Measure dan Market.
+
 # Pemeriksaan prototipe REKAIN LAB
 
 [Demo publik](https://rekain-lab.ulum-sapi.chatgpt.site) · [Arahan visual](../DESIGN.md) · [Kriteria produk](../PRD.md)

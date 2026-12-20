@@ -1,3 +1,5 @@
+> Arsip versi pertama untuk /legacy. Gunakan [PRD terkini](../PRD.md) dan [catatan versi kedua](release-v2.md) untuk Measure dan Market.
+
 # Model data dan aturan status
 
 [Arsitektur](architecture.md) · [PRD](../PRD.md)

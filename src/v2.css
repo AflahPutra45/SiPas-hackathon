@@ -1,0 +1,35 @@
+a.demo{display:flex;align-items:center;min-height:44px;padding:8px 14px;text-decoration:none;border-radius:8px;font-weight:650;color:#164633}
+main.wrap{padding-top:4px}
+.context,.switch,.inline,.editor,.filters{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.context{justify-content:space-between;font-size:.875rem;color:#52655e;margin:6px 0 12px}
+.switch{padding:3px;background:#eef2ed;border-radius:10px;gap:0}
+.switch button{min-height:40px}
+.switch button[aria-pressed=true],.editor button[aria-pressed=true]{background:#174c3b;color:white}
+.workspace{background:radial-gradient(#b8c7bc .8px,transparent 1px) 0 0/16px 16px,#f1f4ef;height:clamp(330px,36vw,520px);display:grid;place-items:center;position:relative;flex:auto;min-height:0}
+.worksvg,.workspace video,.workspace img{position:absolute;width:100%;height:100%;object-fit:contain}
+.worksvg{touch-action:none;cursor:crosshair}
+.worksvg circle{cursor:move}
+.workspace p,.pad{padding:20px}
+.editor,.cameraBar{padding:12px 18px;border-top:1px solid var(--line)}
+.editor{justify-content:space-between}
+.inline button,.file{padding:0 10px;font-size:.875rem}
+.file{cursor:pointer;display:flex;align-items:center;gap:8px;position:relative;overflow:hidden;min-height:44px}
+.file input{position:absolute;inset:0;opacity:0;cursor:pointer}
+.file:focus-within{outline:2px solid #154837}
+.guide{z-index:2;color:white;border:2px dashed white;position:absolute;inset:8%;text-shadow:0 1px 4px black;padding:12px}
+.verdict{background:#edf4ef;padding:14px;border-radius:10px}
+.verdict p,.cameraBar p{font-size:.93rem}
+details{border-bottom:1px solid var(--line);padding:12px 0;width:100%}
+summary{font-weight:650;cursor:pointer;line-height:1.6;padding:10px 0}
+.sheet+.sheet{margin-top:16px}
+.impact .sheet{margin:0}
+.filters{margin:16px 0 24px}
+.filters>input[type=search]{flex:1;min-width:160px}
+.filters>label{min-width:177px}
+.filters .select{min-width:175px}
+.item h2{margin-top:8px}
+.sample small{color:white}
+.picture{width:100%;height:240px;object-fit:cover}
+.line,.row,section,.demo{overflow-wrap:anywhere}
+.result strong{font-size:clamp(1rem,1.6vw,1.5rem)}
+@media(max-width:650px){.workspace{height:64vw}.inline button,.file,.switch button{padding:0 7px}.tools{flex-wrap:wrap}.switch button{font-size:.86rem}.editor,.cameraBar{padding:10px}.editor .inline{gap:2px}.context{font-size:.8rem}.context button{font-size:.8rem;padding:0 4px}.result strong{font-size:.9rem}.result>div{min-width:0}.picture{height:160px}.bar a.demo{padding:5px 9px}.filters>*{width:100%}.tools h2{font-size:.96rem}.bar .brand{white-space:nowrap}}
