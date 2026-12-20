@@ -1,3 +1,5 @@
+> Arsip versi pertama untuk /legacy. Gunakan [PRD terkini](../PRD.md) dan [catatan versi kedua](release-v2.md) untuk Measure dan Market.
+
 # Roadmap pengembangan dan bukti lomba
 
 [PRD](../PRD.md) · [Uji penerimaan](testing.md)

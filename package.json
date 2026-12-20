@@ -1,6 +1,33 @@
 {
-  "name":"rekain-lab","version":"0.1.0","private":true,"type":"module",
-  "scripts":{"dev":"vite","build":"tsc --noEmit && vite build","test":"node --experimental-strip-types --test tests/*.test.mjs","typecheck":"tsc --noEmit","preview":"vite preview"},
-  "dependencies":{"react":"^19.1.0","react-dom":"^19.1.0","lucide-react":"^0.545.0","idb-keyval":"^6.2.2","@fontsource-variable/dm-sans":"^5.2.5"},
-  "devDependencies":{"@types/react":"^19.1.0","@types/react-dom":"^19.1.0","typescript":"~5.9.2","vite":"^7.1.7"}
+  "name": "rekain-lab",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build && node scripts/worker.mjs",
+    "test": "node --experimental-strip-types --test tests/*.test.mjs",
+    "typecheck": "tsc --noEmit",
+    "preview": "vite preview",
+    "db:generate": "drizzle-kit generate"
+  },
+  "dependencies": {
+    "@fontsource-variable/dm-sans": "^5.2.5",
+    "drizzle-orm": "^0.44.5",
+    "idb-keyval": "^6.2.2",
+    "jsqr": "^1.4.0",
+    "lucide-react": "^0.545.0",
+    "qrcode": "^1.5.4",
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0"
+  },
+  "devDependencies": {
+    "@types/qrcode": "^1.5.5",
+    "@types/react": "^19.1.0",
+    "@types/react-dom": "^19.1.0",
+    "drizzle-kit": "^0.31.4",
+    "esbuild": "^0.25.10",
+    "typescript": "~5.9.2",
+    "vite": "^7.1.7"
+  }
 }

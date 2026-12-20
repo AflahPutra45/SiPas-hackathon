@@ -11,11 +11,11 @@ Gunakan [PRD](PRD.md) untuk memahami produk dan [panduan development](docs/devel
 
 ## Aturan produk
 
-- Gunakan Bahasa Indonesia untuk antarmuka operator. Tampilkan satuan mm, gram dan rupiah. Jangan menyatakan estimasi sebagai stok siap jual.
+- Gunakan Bahasa Indonesia untuk antarmuka operator. Tampilkan satuan cm untuk kain, mm untuk penanda, gram dan rupiah. Jangan menyatakan estimasi sebagai stok siap jual.
 - Gunakan fungsi perhitungan yang sama untuk angka dan posisi SVG. Pisahkan komponen muat, set lengkap dan unit lulus pemeriksaan.
-- Ikuti [model data](docs/data-model.md) untuk saldo bahan, cadangan dan riwayat keputusan. Jangan menghitung patchwork dua kali.
+- Ikuti [arsitektur](docs/SYSTEM_ARCHITECTURE.md) untuk saldo bahan, cadangan dan riwayat keputusan. Jangan menghitung patchwork dua kali.
 - Pisahkan data pembeli dari biaya internal. Gunakan data contoh sintetis. Jangan menyimpan rahasia dalam kode atau log.
 
 ## Saat selesai
 
-Jalankan pengujian yang relevan dengan [kasus penerimaan](docs/testing.md). Jika mengubah rumus atau status, perbarui contoh uji dan dokumen terkait. Laporkan file yang berubah, hasil pemeriksaan, keterbatasan dan status push secara akurat.
+Jalankan pengujian yang relevan dengan [kasus penerimaan](PRD.md). Jika mengubah rumus atau status, perbarui contoh uji dan dokumen terkait. Laporkan file yang berubah, hasil pemeriksaan, keterbatasan dan status push secara akurat.

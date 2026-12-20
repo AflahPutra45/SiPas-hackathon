@@ -1,44 +1,31 @@
 # REKAIN LAB
 
-**Sustainable Industry Hack 2026 · Pengolahan kain sisa untuk pesanan B2B**
+Studio pengolahan sisa kain untuk tim produksi dan pembeli B2B. Tim mengukur kain, memeriksa pola dan mencatat hasil produksi. Pembeli dapat memesan produk yang diterbitkan pengelola.
 
-Sebuah perusahaan memerlukan 20 tas untuk acara internal. Dari stok kain sisa yang tersedia, berapa tas yang benar-benar bisa dijanjikan, berapa harganya, dan berapa gram kain yang masuk ke produk jadi? REKAIN LAB dirancang untuk membantu operator menjawab ketiganya dengan bukti dari setiap tahap produksi.
+[Buka Measure](https://rekain-lab.ulum-sapi.chatgpt.site/measure) · [Buka Market](https://rekain-lab.ulum-sapi.chatgpt.site/market) · [PRD](PRD.md) · [Panduan tim](docs/development.md)
 
-[**Buka prototipe REKAIN LAB**](https://rekain-lab.ulum-sapi.chatgpt.site)
+## Demo dua perangkat
 
-Aplikasi frontend React, TypeScript dan Vite memakai IndexedDB di browser. Semua pengguna bisa mencoba peran operator dan pembeli. Gunakan data fiktif. Perubahan hanya berlaku di perangkat ini. Pilih **Data demo** untuk memulihkan contoh. Nama SiPas tetap dipakai pada URL GitHub.
+1. Buka Measure. Daftarkan lot dengan data fiktif. Gunakan ukuran manual atau cetak penanda QR dan izinkan kamera. Periksa kontur, tandai cacat, pilih pola dan simpan sesi.
+2. Buka Lot kain. Periksa usulan pola dan tuliskan alasan keputusan. Catat hasil produksi dan jumlah yang lulus pemeriksaan.
+3. Di Produk, lengkapi SKU, foto produk aktual, jumlah, harga dan rincian mutu. Gunakan draf bila produk belum siap. Tiga produk ilustrasi tersedia untuk simulasi tanpa foto.
+4. Di Pengaturan, bagikan **URL katalog** ke perangkat pembeli. Tautan langsung Market pada browser baru membuka ruang demo sendiri. Simpan tautan undangan operator dan pemeriksa untuk tim internal.
+5. Ajukan pesanan simulasi. Buka Pesanan di Measure dan klik Perbarui. Periksa jumlah dan ubah status. Pembeli bisa mengikuti perubahan di Pesanan saya.
 
-## Menjalankan aplikasi
+Gunakan data fiktif. Demo tidak memproses uang. Data versi lama tetap terpisah di [studio lama](https://rekain-lab.ulum-sapi.chatgpt.site/legacy).
 
-Gunakan Node.js 24 dan npm. Di direktori utama jalankan `npm ci` lalu `npm run dev`. Jalankan `npm test` untuk memeriksa aturan hitung dan stok. Gunakan `npm run build` untuk pemeriksaan TypeScript dan build produksi, lalu `npm run preview` untuk meninjau hasil.
+## Pengembangan lokal
 
-## Coba demo
+Pakai Node.js 24. Jalankan dari akar repositori.
 
-1. Di Studio pola, ganti Tote bag ke Pouch. Perhatikan jumlah set dan persentase luas terpakai.
-2. Jalankan Cek mutu. Setelah disetujui, buka lot di Inventaris untuk mencatat hasil jahit, berat dan biaya. Bahan ditolak masuk pemilahan patchwork.
-3. Di Pesanan, buka PO-001. Ajukan 12 unit dari permintaan 20 unit. Konfirmasikan persetujuan simulasi, kemas, lalu isi referensi pengiriman. Cek stok di Katalog B2B.
-4. Buka Dampak untuk membedakan berat produk dan residu dari luas pola simulasi.
+```sh
+npm ci
+npm test
+npm run build
+npm run dev
+```
 
-Satu lot demo mewakili satu area kain dan satu rute produksi. Pemisahan beberapa batch dari satu lot, sinkronisasi antarpengguna, pengukuran kamera dan transaksi eksternal belum tersedia. Lihat [pemeriksaan rilis](docs/release.md).
-
-## Mulai dari sini
-
-| Kebutuhan | Dokumen |
-| --- | --- |
-| Memahami pengguna, batas MVP dan kriteria penerimaan | [PRD](PRD.md) |
-| Memeriksa alur produksi dan perhitungan biaya | [Model bisnis](docs/business-model.md) |
-| Merancang modul dan algoritma pencocokan | [Arsitektur](docs/architecture.md) |
-| Menyepakati struktur data dan status | [Model data](docs/data-model.md) |
-| Memilih pekerjaan berikutnya dan bukti lomba | [Roadmap](docs/roadmap.md) |
-| Menyiapkan branch, sinkronisasi dan konflik | [Panduan development](docs/development.md) |
-| Menjalankan simulasi dan memeriksa hasil | [Skenario uji](docs/testing.md) |
-| Menyiapkan kontribusi | [Kontribusi](CONTRIBUTING.md) · [Pedoman agen](AGENTS.md) · [Template PR](.github/pull_request_template.md) |
-
-## Alur yang akan didemokan
-
-Operator menerima kain, mencatat ukuran area layak potong, lalu mencoba pola. Mitra meninjau hasil yang muat. Potongan yang tidak lolos ditimbang dan diseleksi untuk patchwork. Setelah pemeriksaan akhir, operator menerbitkan stok layak jual di katalog dan menanggapi permintaan perusahaan.
-
-Mulai dengan [contoh pengujian](docs/testing.md). Semua angka pada contoh merupakan simulasi.
+Buka /measure dan /market di alamat Vite. Server lokal menggunakan SQLite dan penyimpanan foto di memori yang kosong kembali setiap kali server berhenti. Build menghasilkan Worker di dist/server, dengan aset tertanam. Gunakan npm run dev untuk pengujian lokal. Untuk hosting sediakan binding D1 DB dan R2 BUCKET serta terapkan migrasi drizzle. Sesuaikan ID proyek hosting untuk instalasi terpisah.
 
 ## Mulai di Codex
 
