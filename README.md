@@ -1,25 +1,40 @@
-# SiPas-hackathon
+# REKAIN LAB
 
-**SisaPas** · Sustainable Industry Hack 2026
+**Sustainable Industry Hack 2026 · Pengolahan kain sisa untuk pesanan B2B**
 
-Bisakah sisa panel plastik daur ulang memenuhi pesanan berikutnya? SisaPas dirancang untuk membantu operator membandingkan jumlah komponen yang muat dan biaya pemotongan sebelum memakai panel baru.
+Sebuah perusahaan memerlukan 20 tas untuk acara internal. Dari stok kain sisa yang tersedia, berapa tas yang benar-benar bisa dijanjikan, berapa harganya, dan berapa gram kain yang masuk ke produk jadi? REKAIN LAB dirancang untuk membantu operator menjawab ketiganya dengan bukti dari setiap tahap produksi.
 
-**Status proyek** — Branch `dev-aflah` berisi panduan dan skill Codex. Implementasi aplikasi belum disertakan.
+**Tahap proyek** — Spesifikasi MVP dan perangkat kerja Codex. Aplikasi, pengujian otomatis, dan deployment masih dalam rencana. Nama lama SiPas tetap dipakai pada alamat GitHub agar tautan tim tetap berlaku.
 
-## Alur yang akan diuji
+## Mulai dari sini
 
-1. Operator mencocokkan ketebalan, motif, mutu, dan izin rotasi dengan pesanan.
-2. Aplikasi menghitung kapasitas panel dari ukuran komponen, jarak potong, dan batas tepi. Susunan seragam dibandingkan dengan susunan yang memutar sebagian komponen 90°.
-3. Operator membandingkan biaya yang bisa dihindari dengan tambahan waktu kerja, biaya proses, dan nilai alternatif sisa panel. Setelah produksi, operator mencatat berat komponen yang lolos pemeriksaan mutu.
+| Kebutuhan | Dokumen |
+| --- | --- |
+| Memahami pengguna, batas MVP dan kriteria penerimaan | [PRD](PRD.md) |
+| Memeriksa alur produksi dan perhitungan biaya | [Model bisnis](docs/business-model.md) |
+| Merancang modul dan algoritma pencocokan | [Arsitektur](docs/architecture.md) |
+| Menyepakati struktur data dan status | [Model data](docs/data-model.md) |
+| Memilih pekerjaan berikutnya dan bukti lomba | [Roadmap](docs/roadmap.md) |
+| Menyiapkan branch, sinkronisasi dan konflik | [Panduan development](docs/development.md) |
+| Menjalankan simulasi dan memeriksa hasil | [Skenario uji](docs/testing.md) |
+| Menyiapkan kontribusi | [Kontribusi](CONTRIBUTING.md) · [Pedoman agen](AGENTS.md) · [Template PR](.github/pull_request_template.md) |
+
+## Alur yang akan didemokan
+
+Operator menerima kain, mencatat ukuran area layak potong, lalu mencoba pola. Mitra meninjau hasil yang muat. Potongan yang tidak lolos ditimbang dan diseleksi untuk patchwork. Setelah pemeriksaan akhir, operator menerbitkan stok layak jual di katalog dan menanggapi permintaan perusahaan.
+
+Mulai dengan [contoh pengujian](docs/testing.md). Semua angka pada contoh merupakan simulasi.
 
 ## Mulai di Codex
+
+Contoh untuk Aflah. Anggota lain memakai branch masing-masing setelah tersedia di GitHub.
 
 ```bash
 git clone --branch dev-aflah https://github.com/AflahPutra45/SiPas-hackathon.git
 cd SiPas-hackathon
 ```
 
-Buka folder proyek di Codex dan mulai sesi baru. Ketik `$` untuk memilih skill dari [`.agents/skills/`](.agents/skills/). Kalau repo sudah ada di komputer, jalankan `git fetch origin` lalu `git switch dev-aflah`.
+Buka folder proyek di Codex dan mulai sesi baru. Ketik `$` untuk memilih skill dari [`.agents/skills/`](.agents/skills/). Untuk salinan yang sudah ada, ikuti [panduan sinkronisasi](docs/development.md).
 
 | Skill | Contoh prompt |
 | --- | --- |
@@ -27,7 +42,7 @@ Buka folder proyek di Codex dan mulai sesi baru. Ketik `$` untuk memilih skill d
 | [`$floorplan`](.agents/skills/floorplan/SKILL.md) | `$floorplan Buat blueprint aplikasi berdasarkan README. Tandai modul yang masih direncanakan.` |
 | [`$graphify`](.agents/skills/graphify/SKILL.md) | `$graphify Petakan relasi konsep dalam README.md. Abaikan .agents dan .venv.` |
 | [`$security-audit-kill`](.agents/skills/security-audit-kill/SKILL.md) | `$security-audit-kill Periksa berkas yang akan di-commit dan aturan .gitignore.` |
-| [`$antislop`](.agents/skills/antislop/SKILL.md) | `$antislop Tinjau layar perbandingan panel. Tandai tombol yang belum berfungsi dan teks yang membingungkan operator.` |
+| [`$antislop`](.agents/skills/antislop/SKILL.md) | `$antislop Tinjau layar pencocokan pola kain. Tandai tombol yang belum berfungsi dan teks yang membingungkan operator.` |
 
 Untuk pemeriksaan khusus, pilih `$antislop-ui`, `$antislop-copywriting`, `$antislop-human`, `$antislop-layoutmobile`, `$antislop-code`, atau `$antislop-pixel`. Lihat [dependensi Python dan browser](.agents/skills/antislop-pixel/requirements.txt) sebelum menjalankan skrip pengukuran visual.
 
@@ -39,3 +54,4 @@ Floorplan membutuhkan Node.js 18+. Gunakan Python 3.11.5–3.14 untuk skrip diag
 - [Graphify](https://github.com/Graphify-Labs/graphify/tree/27692ddcecec0e183315329e8f418a7c1ff62244) menggunakan Apache-2.0. Versi Codex di sini menyesuaikan instalasi Python agar dependensinya terpisah dari sistem.
 - `security-audit-kill` adalah checklist lokal untuk konfigurasi dan isi commit. Alamat `cloudflare/security-audit-kill` mengembalikan 404 saat penyiapan. Skill lokal ini tidak berasal dari Cloudflare dan tidak menjalankan audit aktif.
 - [Anti-slop v4.1.1](https://github.com/miqdadbadjuber/anti-slop/tree/823aa67efe896817bc6699769dd778f0dea04059) menggunakan [lisensi MIT](.agents/skills/antislop/LICENSE). Lisensi referensi tambahan tersedia di folder antislop-ui dan antislop-human.
+
