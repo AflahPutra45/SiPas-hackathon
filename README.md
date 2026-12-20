@@ -4,7 +4,22 @@
 
 Sebuah perusahaan memerlukan 20 tas untuk acara internal. Dari stok kain sisa yang tersedia, berapa tas yang benar-benar bisa dijanjikan, berapa harganya, dan berapa gram kain yang masuk ke produk jadi? REKAIN LAB dirancang untuk membantu operator menjawab ketiganya dengan bukti dari setiap tahap produksi.
 
-**Tahap proyek** — Spesifikasi MVP dan perangkat kerja Codex. Aplikasi, pengujian otomatis, dan deployment masih dalam rencana. Nama lama SiPas tetap dipakai pada alamat GitHub agar tautan tim tetap berlaku.
+[**Buka prototipe REKAIN LAB**](https://rekain-lab.ulum-sapi.chatgpt.site)
+
+Aplikasi frontend React, TypeScript dan Vite memakai IndexedDB di browser. Semua pengguna bisa mencoba peran operator dan pembeli. Gunakan data fiktif. Perubahan hanya berlaku di perangkat ini. Pilih **Data demo** untuk memulihkan contoh. Nama SiPas tetap dipakai pada URL GitHub.
+
+## Menjalankan aplikasi
+
+Gunakan Node.js 24 dan npm. Di direktori utama jalankan `npm ci` lalu `npm run dev`. Jalankan `npm test` untuk memeriksa aturan hitung dan stok. Gunakan `npm run build` untuk pemeriksaan TypeScript dan build produksi, lalu `npm run preview` untuk meninjau hasil.
+
+## Coba demo
+
+1. Di Studio pola, ganti Tote bag ke Pouch. Perhatikan jumlah set dan persentase luas terpakai.
+2. Jalankan Cek mutu. Setelah disetujui, buka lot di Inventaris untuk mencatat hasil jahit, berat dan biaya. Bahan ditolak masuk pemilahan patchwork.
+3. Di Pesanan, buka PO-001. Ajukan 12 unit dari permintaan 20 unit. Konfirmasikan persetujuan simulasi, kemas, lalu isi referensi pengiriman. Cek stok di Katalog B2B.
+4. Buka Dampak untuk membedakan berat produk dan residu dari luas pola simulasi.
+
+Satu lot demo mewakili satu area kain dan satu rute produksi. Pemisahan beberapa batch dari satu lot, sinkronisasi antarpengguna, pengukuran kamera dan transaksi eksternal belum tersedia. Lihat [pemeriksaan rilis](docs/release.md).
 
 ## Mulai dari sini
 
